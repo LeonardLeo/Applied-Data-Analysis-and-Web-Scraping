@@ -10,7 +10,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 from sklearn.impute import SimpleImputer
-from scipy.stats import chi2_contingency
+from scipy.stats import chi2_contingency, f_oneway
 
 # Create relevant functions
 def eda(dataset: pd.DataFrame) -> dict:
@@ -204,9 +204,40 @@ print(f"Degrees of freedom: {dof}")
 # Determining whether to accept or reject the null hypothesis
 alpha = 0.05  # Significance level
 if p_val < alpha:
-    print("\nReject the null hypothesis: \n    There is a significant relationship between the variables.")
+    print("\nReject the null hypothesis: \n    There is a significant relationship between the product and professions.\n")
 else:
-    print("\nAccept the null hypothesis: \n    There is no significant relationship between the variables.")
+    print("\nAccept the null hypothesis: \n    There is no significant relationship between the product and professions.\n")
+
+
+    # ---> Checking correlation between Contract Sum and Product
+grouped_data = [correlation_data["Contract sum"][correlation_data["Product"] == category] for category in correlation_data["Product"].unique()]
+f_statistic, p_value = f_oneway(*grouped_data)
+print("\nTITLE: Correlation between Contract Sum and Product\n")
+print("F-statistic:", f_statistic)
+print("p-value:", p_value)
+
+# Interpret the results
+alpha = 0.05  # Significance level
+if p_value < alpha:
+    print("\nReject the null hypothesis: \n    There is a significant difference between the contract sum and product group means.\n")
+else:
+    print("\nAccept the null hypothesis: \n    There is no significant difference between the contract sum and product group means.\n")
+    
+    
+    # ---> Checking correlation between Contract Sum and Profession
+grouped_data = [correlation_data["Contract sum"][correlation_data["Profession"] == category] for category in correlation_data["Profession"].unique()]
+f_statistic, p_value = f_oneway(*grouped_data)
+print("\nTITLE: Correlation between Contract Sum and Profession\n")
+print("F-statistic:", f_statistic)
+print("p-value:", p_value)
+
+# Interpret the results
+alpha = 0.05  # Significance level
+if p_value < alpha:
+    print("\nReject the null hypothesis: \n    There is a significant difference between the contract sum and profession group means.\n")
+else:
+    print("\nAccept the null hypothesis: \n    There is no significant difference between the contract sum and profession group means.\n")
+    
     
 """
 Correlation matrix is created to measure the level of linear relationship 

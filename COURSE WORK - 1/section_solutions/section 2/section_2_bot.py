@@ -70,12 +70,16 @@ def get_books_into_dataset(container_books, books) -> list:
         book_price = each_book.find("p", class_ ="price_color").text.replace("Â£", '')
         info_address = each_book.find("h3").a["href"].replace("../../../", "https://books.toscrape.com/catalogue/")
         
-        get_upc = get_info_internal_links(address = info_address, tag = "table", class_ ="table table-striped")
+        get_upc = get_info_internal_links(address = info_address, 
+                                          tag = "table", 
+                                          class_ ="table table-striped")
         book_upc = get_upc.find("td").text
         
         book_in_stock = each_book.find("p", class_ ="instock availability").text.strip()
         
-        get_quantity_available = get_info_internal_links(address = info_address, tag = "p", class_ ="instock availability")
+        get_quantity_available = get_info_internal_links(address = info_address, 
+                                                         tag = "p", 
+                                                         class_ ="instock availability")
         book_quantity_available = get_quantity_available.text.strip().replace("In stock (", "").split()[0]
         
         book_category = container_books.find("h1").text
