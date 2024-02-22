@@ -3,6 +3,31 @@
 Creating a scraping bot that gets book data from https://books.toscrape.com/
 Please refer to notebook for an even better breadown of the steps and process
 for all questions answered.
+
+ALGORITHM BEHIND THE CREATION OF THE BOT.
+-----------------------------------------
+We are given a webpage https://books.toscrape.com/ to scrape all books on 
+the page.
+A brief idea on the best solution. The page has different categories outlined 
+on the left side of each page.
+
+A good solution will be to assume we know the number of pages the webpage has
+and then we iterate through each page and scrape all we see.
+
+An excellent solution will be understanding we can't control changes to the 
+website however, we can handle some possible issues. One such issue is not 
+assuming the number of pages the webpage has. Instead, we find the categories
+section of each book, and iterate through. This way, if new categories are 
+added, we still scrape the data thats exists.
+
+Steps:
+    1) Create a function that scrapes and gets HTML tags as objects
+    2) Create a function that stores book information. This function utilizes 
+    the function that scrapes and gets HTML tags as objects
+    3) Create a function that stores the dataset
+    4) Create a function that iterates through pages and stores the data as a 
+    dataframe. This function makes uses of all the other defined function, 
+    combining all of them to create our scraping bot
 """
 
 import time
@@ -48,8 +73,10 @@ def get_info_internal_links(address: str, tag: str, class_: str = None):
 
 def get_books_into_dataset(container_books, books) -> list:
     """
-    Store all the data collected from each page into a list of lists.
-
+    Store all the data collected from each page into a list of lists. Uses the 
+    get_info_internal_links function to scrape data for each category that has 
+    extra pages with information we need.
+    
     Parameters
     ----------
     container_books : Tag Object
@@ -143,18 +170,20 @@ def iterate_through_pages() -> pd.DataFrame:
                                       "More_Info"])
     
     url = "https://books.toscrape.com/catalogue/category/books_1/index.html"
+    # Get all categories
     box = get_info_internal_links(address = url, 
                                   tag = "ul", 
                                   class_ = "nav nav-list").li
     column_box = box.find_all("li")
-    
+    # Categories and their index
     columns = [column.text.lower().strip().replace(" ", '-') for column in column_box]
     index = list(range(2, len(columns) + 2))
     
     print("""Now iterating through pages to scrape data...
           \n    TRUE: Categories with next page.
           \n    FALSE: Categories with one page.\n""")
-          
+    
+    # Looping through each category and index to open up each webpage to be scraped
     for category, index in zip(columns, index):
         url1 = f"https://books.toscrape.com/catalogue/category/books/{category}_{index}/index.html"
         
@@ -163,7 +192,9 @@ def iterate_through_pages() -> pd.DataFrame:
         
         print(f"{category}{index} -->", container_books.find("li", class_ = "current") is None)
         
-        
+        # Condition for how to iterate through categories with multi-pages and store the scraped book data
+        # All categories with multiple pages have a class called "current"
+        # In our condition, we check that that class exist and specify how to proceed if so
         if container_books.find("li", class_ = "current") is None:
             store = get_books_into_dataset(container_books, books)
             data = pd.DataFrame(store, columns = ["Title", 
@@ -210,4 +241,7 @@ if __name__ == "__main__":
     while True:
         dataframe = iterate_through_pages()
         print("\n\nNext scraping will be done in 2 hours.\nPlease wait...")
+        # Time initialized in our program to solve some of the problems with web scraping
+        # We don't want to be detected as a bot so specifying a delay helps our activity seem normal on the webpage
         time.sleep(7200)
+        

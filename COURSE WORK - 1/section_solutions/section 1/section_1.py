@@ -105,8 +105,8 @@ def add_age_group(num: int) -> str:
     return result
 
 # Get the dataset
-dataset = pd.read_csv("../Insurance_Data_and_Description_CW1.csv")
-data = pd.read_csv("../Insurance_Data_and_Description_CW1.csv")
+dataset = pd.read_csv("../../Insurance_Data_and_Description_CW1.csv")
+data = pd.read_csv("../../Insurance_Data_and_Description_CW1.csv")
 
 # Exploratory Data Analysis
 initial_eda = eda(dataset)
@@ -144,9 +144,13 @@ dataset[categorical_data.columns] = imputer1.fit_transform(dataset[categorical_d
 imputer2 = SimpleImputer(strategy = "median")
 dataset[numeric_data.columns] = imputer2.fit_transform(dataset[numeric_data.columns])
 
+
+
 # (1) List all professionals and products in the dataset.
 professionals = [individuals for individuals in data_unique["Profession"] if isinstance(individuals, str)]
 products = [product for product in data_unique["Product"] if isinstance(product, str)]
+
+
 
 # (3) Clean and transform the data into the correct data types. 
 # ---> Fix the Closing Date column
@@ -162,6 +166,8 @@ dataset["ID"] = dataset["ID"].astype(np.int64)
 # ---> Fix the Age column
 dataset["Region"] = dataset["Region"].astype(np.int64)
 
+
+
 # (4) Add a new column “Age Group” and fill up its data according to the criteria below:
 # Value Criteria 
 # AG-1 <=16
@@ -175,10 +181,14 @@ dataset["Region"] = dataset["Region"].astype(np.int64)
 # Creating the AGE GROUP COLUMN
 dataset["Age Group"] = dataset["Age"].apply(add_age_group)
 
+
+
 # (5) Rank region by total insurance product.
 ranked_region = dataset[["Product", "Region"]].groupby("Region").count().astype(int).reset_index()
 ranked_region["Rank Region"] = ranked_region["Product"].astype(int).rank(ascending = False)
 ranked_region = ranked_region.sort_values("Rank Region", ascending = True)
+
+
 
 # (6) Find total insurance product by profession.
 insurance_by_profession = dataset[["Product", "Profession"]].groupby("Profession").count().astype(int).reset_index()
@@ -187,11 +197,14 @@ insurance_by_profession = insurance_by_profession.sort_values("Product", ascendi
 # Exploratory Data Analysis
 eda_clean_data = eda(dataset)
 
+
+
 # (7) Find correlations between product, profession and contract sum. What are your conclusions? 
     # ---> Find correlations between product, profession and contract sum.
 # 2 categorical data given --> (Product and Profession)
 # 1 numeric column data given --> Contract Sum
 correlation_data = dataset[["Product", "Profession", "Contract sum"]]
+alpha = 0.05  # Significance level
 
     # ---> Checking correlation between Product and Profession
 contingency_table = pd.crosstab(correlation_data["Product"], correlation_data["Profession"])
@@ -202,71 +215,58 @@ print(f"P-value: {p_val}")
 print(f"Degrees of freedom: {dof}")
 
 # Determining whether to accept or reject the null hypothesis
-alpha = 0.05  # Significance level
 if p_val < alpha:
     print("\nReject the null hypothesis: \n    There is a significant relationship between the product and professions.\n")
 else:
     print("\nAccept the null hypothesis: \n    There is no significant relationship between the product and professions.\n")
 
-
     # ---> Checking correlation between Contract Sum and Product
-grouped_data = [correlation_data["Contract sum"][correlation_data["Product"] == category] for category in correlation_data["Product"].unique()]
-f_statistic, p_value = f_oneway(*grouped_data)
+grouped_data1 = [correlation_data["Contract sum"][correlation_data["Product"] == category] for category in correlation_data["Product"].unique()]
+f_statistic1, p_value1 = f_oneway(*grouped_data1)
 print("\nTITLE: Correlation between Contract Sum and Product\n")
-print("F-statistic:", f_statistic)
-print("p-value:", p_value)
+print("F-statistic:", f_statistic1)
+print("p-value:", p_value1)
 
 # Interpret the results
-alpha = 0.05  # Significance level
-if p_value < alpha:
+if p_value1 < alpha:
     print("\nReject the null hypothesis: \n    There is a significant difference between the contract sum and product group means.\n")
 else:
     print("\nAccept the null hypothesis: \n    There is no significant difference between the contract sum and product group means.\n")
-    
-    
+     
     # ---> Checking correlation between Contract Sum and Profession
-grouped_data = [correlation_data["Contract sum"][correlation_data["Profession"] == category] for category in correlation_data["Profession"].unique()]
-f_statistic, p_value = f_oneway(*grouped_data)
+grouped_data2 = [correlation_data["Contract sum"][correlation_data["Profession"] == category] for category in correlation_data["Profession"].unique()]
+f_statistic2, p_value2 = f_oneway(*grouped_data2)
 print("\nTITLE: Correlation between Contract Sum and Profession\n")
-print("F-statistic:", f_statistic)
-print("p-value:", p_value)
+print("F-statistic:", f_statistic2)
+print("p-value:", p_value2)
 
 # Interpret the results
-alpha = 0.05  # Significance level
-if p_value < alpha:
+if p_value2 < alpha:
     print("\nReject the null hypothesis: \n    There is a significant difference between the contract sum and profession group means.\n")
 else:
     print("\nAccept the null hypothesis: \n    There is no significant difference between the contract sum and profession group means.\n")
-    
-    
+
+    # ---> Findings    
 """
 Correlation matrix is created to measure the level of linear relationship 
 between 'numeric' variables. Finding direct correlation between categorical and
 numerical features isn't apprioprate. 
 
 To find the correlations between these features, one technique we can employ 
-is to employ the use of Chi Square and ANOVA which measure level of correlation
-or association between categorical variables and categorical to numeric variables. 
+is to employ the use of Chi Square which can measure the level of correlation
+between categorical variables and ANOVA which can also be employed to measure 
+level of correlation or association between categorical to numeric variables. 
 
-link1: https://thinkingneuron.com/how-to-measure-the-correlation-between-two-categorical-variables-in-python/
-link2: https://thinkingneuron.com/how-to-measure-the-correlation-between-a-numeric-and-a-categorical-variable-in-python/
-
-chi-square link: https://www.mathsisfun.com/data/chi-square-test.html
-useful1: https://www.youtube.com/watch?v=ChLO7wwt7h0
-useful2: https://www.youtube.com/watch?v=I10q6fjPxJ0
-useful3: https://www.youtube.com/watch?v=6E6pB5JFLgM
+In our analysis, we make three correlation checks:
+    a) Relationship between Product and Professions - Utilised Chi Square
+    b) Relationship between Contract Sum and Product - Used ANOVA
+    c) Relationship between Contract Sum and Profession - Used ANOVA
+    
+In all three cases, we reject the null hypothesis of no relationship between 
+the variables which indicates that there is no relationship between the variables
 """
-    # ---> What are your conclusions?
-# ...
-# ...
-# ...
-# ...
-# ...
-# ...
-# ...
-# ...
-# ...
-# ...
+
+
 
 # (8) Calculate and visualise products against age group. Describe your findings.
     # Calculate products against age group.
