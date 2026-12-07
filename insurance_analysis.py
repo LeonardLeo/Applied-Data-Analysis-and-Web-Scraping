@@ -38,7 +38,7 @@ def contract_test(f,c):
 def run():
     f,q=prepare();out=ROOT/"results";out.mkdir(exist_ok=True)
     # no raw row output or identifiers; small count cells are suppressed
-    product=f.groupby("Product",observed=True).agg(records=("ID","size"),amount_n=("Contract sum","count"),median_amount=("Contract sum","median"),first_paid_rate=("First Rate Paid",lambda x:x.eq("Y").mean())).reset_index()
+    product=f.groupby("Product",observed=True).agg(records=("ID","size"),amount_n=("Contract sum","count"),median_amount=("Contract sum","median"),first_paid_rate=("First Rate Paid",lambda x:x[x.isin(["Y","N"])].eq("Y").mean())).reset_index()
     product.to_csv(out/"product_summary.csv",index=False)
     tab=pd.crosstab(f["Age band"],f.Product);tab.where(tab>=10).to_csv(out/"age_product_counts.csv")
     region=pd.crosstab(f.Region,f.Product);region.where(region>=10).to_csv(out/"region_product_counts.csv")
@@ -49,10 +49,12 @@ def run():
         prev=max(prev,min(1,tests[k]["p"]*(len(ordered)-i)));tests[k]["holm_p"]=prev
     report={"quality":q,"sha256":hashlib.sha256(SOURCE.read_bytes()).hexdigest(),"tests":tests,"product_summary":product.to_dict("records")}
     fig,ax=plt.subplots(figsize=(8,4.5),constrained_layout=True)
-    ax.bar(product.Product,product.records,color="#246953");ax.set(title="Recorded contracts by product",ylabel="Records");fig.savefig(out/"product_mix.png",dpi=160);plt.close(fig)
+    ax.bar(product.Product,product.records,color="#173f62");ax.set(title="Recorded contracts by product",ylabel="Records");fig.savefig(out/"product_mix.png",dpi=160);plt.close(fig)
     fig,ax=plt.subplots(figsize=(8,4.5),constrained_layout=True)
     tab.where(tab>=10).plot.bar(ax=ax);ax.set(title="Product counts by age band (cells under 10 suppressed)",ylabel="Records",xlabel="Age band");ax.tick_params(axis="x",rotation=0);fig.savefig(out/"age_product.png",dpi=160);plt.close(fig)
     fig,ax=plt.subplots(figsize=(8,4.5),constrained_layout=True)
-    ax.bar(product.Product,product.median_amount,color="#246953");ax.set(title="Median contract sum by product",ylabel="Source amount units");fig.savefig(out/"median_amount.png",dpi=160);plt.close(fig)
+    ax.bar(product.Product,product.median_amount,color="#173f62");ax.set(title="Median contract sum by product",ylabel="Source amount units");fig.savefig(out/"median_amount.png",dpi=160);plt.close(fig)
     (out/"summary.json").write_text(json.dumps(report,indent=2,allow_nan=False)+"\n");print(json.dumps(report,indent=2,allow_nan=False))
+    from contract_review import run_review
+    run_review(f,out)
 if __name__=="__main__":run()
