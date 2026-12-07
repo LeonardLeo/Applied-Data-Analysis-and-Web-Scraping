@@ -37,3 +37,11 @@ The [validated run](https://github.com/LeonardLeo/Applied-Data-Analysis-and-Web-
 | Contract sum by profession (epsilon squared) | 0.041 | 1.07 × 10⁻¹²⁶ |
 
 The region comparison illustrates the distinction between statistical significance and practical importance: its effect size is very small. Three expected cells in the profession comparison and four in the region comparison are below five; interpret the asymptotic p-values with that caveat. Record IDs are unique, but the source does not establish independence at customer level. The observed first-rate-paid field is a recorded status, not a measure of customer retention.
+
+## Generated figures
+
+![product mix](docs/figures/product_mix.jpg)
+
+![age product](docs/figures/age_product.jpg)
+
+![median amount](docs/figures/median_amount.jpg)
