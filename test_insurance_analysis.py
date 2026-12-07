@@ -29,6 +29,15 @@ class Tests(unittest.TestCase):
             self.assertAlmostEqual(result.standardised,float((rates*weights).sum()))
             self.assertEqual(result.known,len(sub))
         self.assertEqual(int(a.known.sum()),len(base))
+        self.assertAlmostEqual(a.groupby("year").year_weight.first().sum(),1)
+        self.assertTrue((a.paid<=a.known).all())
+        self.assertEqual(int(a.paid.sum()),int(base["First Rate Paid"].eq("Y").sum()))
+        for row in z.itertuples():
+            self.assertAlmostEqual(row.raw,row.paid/row.known)
+        from contract_review import payment_summary
+        p=payment_summary(f)
+        self.assertEqual(int(p.records.sum()),len(f)-int(f.Product.isna().sum()))
+        self.assertEqual(int(p.known.sum()),int(p.paid.sum()+p.unpaid.sum()))
     def test_value_and_age_mix(self):
         from contract_review import value_summary,age_mix
         f,_=prepare();v=value_summary(f);m,n=age_mix(f)
