@@ -1,0 +1,350 @@
+{
+  "payment": [
+    {
+      "product": "Life",
+      "records": 6882,
+      "known": 6882,
+      "paid": 2342,
+      "unpaid": 4540,
+      "unknown": 0,
+      "paid_share": 0.34030805
+    },
+    {
+      "product": "Health",
+      "records": 3599,
+      "known": 3599,
+      "paid": 676,
+      "unpaid": 2923,
+      "unknown": 0,
+      "paid_share": 0.1878299528
+    },
+    {
+      "product": "Car",
+      "records": 3213,
+      "known": 3213,
+      "paid": 1200,
+      "unpaid": 2013,
+      "unknown": 0,
+      "paid_share": 0.3734827264
+    },
+    {
+      "product": "Household",
+      "records": 1140,
+      "known": 1140,
+      "paid": 652,
+      "unpaid": 488,
+      "unknown": 0,
+      "paid_share": 0.5719298246
+    }
+  ],
+  "annual": [
+    {
+      "year": 1991,
+      "Product": "Life",
+      "known": 994,
+      "paid": 620,
+      "rate": 0.6237424547,
+      "year_weight": 0.1483750467
+    },
+    {
+      "year": 1991,
+      "Product": "Health",
+      "known": 294,
+      "paid": 167,
+      "rate": 0.5680272109,
+      "year_weight": 0.1483750467
+    },
+    {
+      "year": 1991,
+      "Product": "Car",
+      "known": 497,
+      "paid": 309,
+      "rate": 0.6217303823,
+      "year_weight": 0.1483750467
+    },
+    {
+      "year": 1991,
+      "Product": "Household",
+      "known": 201,
+      "paid": 171,
+      "rate": 0.8507462687,
+      "year_weight": 0.1483750467
+    },
+    {
+      "year": 1992,
+      "Product": "Life",
+      "known": 1162,
+      "paid": 439,
+      "rate": 0.3777969019,
+      "year_weight": 0.1528576765
+    },
+    {
+      "year": 1992,
+      "Product": "Health",
+      "known": 209,
+      "paid": 72,
+      "rate": 0.3444976077,
+      "year_weight": 0.1528576765
+    },
+    {
+      "year": 1992,
+      "Product": "Car",
+      "known": 508,
+      "paid": 235,
+      "rate": 0.4625984252,
+      "year_weight": 0.1528576765
+    },
+    {
+      "year": 1992,
+      "Product": "Household",
+      "known": 167,
+      "paid": 103,
+      "rate": 0.6167664671,
+      "year_weight": 0.1528576765
+    },
+    {
+      "year": 1993,
+      "Product": "Life",
+      "known": 1168,
+      "paid": 353,
+      "rate": 0.3022260274,
+      "year_weight": 0.1635412775
+    },
+    {
+      "year": 1993,
+      "Product": "Health",
+      "known": 290,
+      "paid": 94,
+      "rate": 0.324137931,
+      "year_weight": 0.1635412775
+    },
+    {
+      "year": 1993,
+      "Product": "Car",
+      "known": 543,
+      "paid": 186,
+      "rate": 0.3425414365,
+      "year_weight": 0.1635412775
+    },
+    {
+      "year": 1993,
+      "Product": "Household",
+      "known": 188,
+      "paid": 99,
+      "rate": 0.5265957447,
+      "year_weight": 0.1635412775
+    },
+    {
+      "year": 1994,
+      "Product": "Life",
+      "known": 1011,
+      "paid": 200,
+      "rate": 0.1978239367,
+      "year_weight": 0.1486738887
+    },
+    {
+      "year": 1994,
+      "Product": "Health",
+      "known": 375,
+      "paid": 49,
+      "rate": 0.1306666667,
+      "year_weight": 0.1486738887
+    },
+    {
+      "year": 1994,
+      "Product": "Car",
+      "known": 472,
+      "paid": 97,
+      "rate": 0.2055084746,
+      "year_weight": 0.1486738887
+    },
+    {
+      "year": 1994,
+      "Product": "Household",
+      "known": 132,
+      "paid": 56,
+      "rate": 0.4242424242,
+      "year_weight": 0.1486738887
+    },
+    {
+      "year": 1995,
+      "Product": "Life",
+      "known": 883,
+      "paid": 125,
+      "rate": 0.1415628539,
+      "year_weight": 0.1614493836
+    },
+    {
+      "year": 1995,
+      "Product": "Health",
+      "known": 682,
+      "paid": 65,
+      "rate": 0.0953079179,
+      "year_weight": 0.1614493836
+    },
+    {
+      "year": 1995,
+      "Product": "Car",
+      "known": 462,
+      "paid": 73,
+      "rate": 0.158008658,
+      "year_weight": 0.1614493836
+    },
+    {
+      "year": 1995,
+      "Product": "Household",
+      "known": 134,
+      "paid": 27,
+      "rate": 0.2014925373,
+      "year_weight": 0.1614493836
+    },
+    {
+      "year": 1996,
+      "Product": "Life",
+      "known": 970,
+      "paid": 115,
+      "rate": 0.118556701,
+      "year_weight": 0.2251027269
+    },
+    {
+      "year": 1996,
+      "Product": "Health",
+      "known": 1531,
+      "paid": 87,
+      "rate": 0.0568256042,
+      "year_weight": 0.2251027269
+    },
+    {
+      "year": 1996,
+      "Product": "Car",
+      "known": 387,
+      "paid": 47,
+      "rate": 0.1214470284,
+      "year_weight": 0.2251027269
+    },
+    {
+      "year": 1996,
+      "Product": "Household",
+      "known": 125,
+      "paid": 21,
+      "rate": 0.168,
+      "year_weight": 0.2251027269
+    }
+  ],
+  "adjusted": [
+    {
+      "product": "Life",
+      "known": 6188,
+      "paid": 1852,
+      "raw": 0.2992889463,
+      "standardised": 0.2786773292
+    },
+    {
+      "product": "Health",
+      "known": 3381,
+      "paid": 534,
+      "raw": 0.1579414374,
+      "standardised": 0.2375558237
+    },
+    {
+      "product": "Car",
+      "known": 2869,
+      "paid": 947,
+      "raw": 0.3300801673,
+      "standardised": 0.3023828609
+    },
+    {
+      "product": "Household",
+      "known": 947,
+      "paid": 477,
+      "raw": 0.5036958817,
+      "standardised": 0.4400490223
+    }
+  ],
+  "values": [
+    {
+      "product": "Life",
+      "n": 6874,
+      "p10": 10000,
+      "p25": 15000,
+      "median": 20000,
+      "p75": 30000,
+      "p90": 50000
+    },
+    {
+      "product": "Health",
+      "n": 3595,
+      "p10": 10000,
+      "p25": 20000,
+      "median": 33000,
+      "p75": 50000,
+      "p90": 82000
+    },
+    {
+      "product": "Car",
+      "n": 3213,
+      "p10": 10000,
+      "p25": 14000,
+      "median": 20000,
+      "p75": 30000,
+      "p90": 41000
+    },
+    {
+      "product": "Household",
+      "n": 1139,
+      "p10": 8000,
+      "p25": 10000,
+      "median": 20000,
+      "p75": 25000,
+      "p90": 40000
+    }
+  ],
+  "age_mix": [
+    {
+      "Age band": "17–24",
+      "Life": 0.1504986401,
+      "Health": 0.5249320036,
+      "Car": 0.3109700816,
+      "Household": 0.0135992747
+    },
+    {
+      "Age band": "25–29",
+      "Life": 0.4130052724,
+      "Health": 0.255711775,
+      "Car": 0.2899824253,
+      "Household": 0.0413005272
+    },
+    {
+      "Age band": "30–39",
+      "Life": 0.5473716381,
+      "Health": 0.1677872861,
+      "Car": 0.2252444988,
+      "Household": 0.059596577
+    },
+    {
+      "Age band": "40–49",
+      "Life": 0.5525087515,
+      "Health": 0.1616102684,
+      "Car": 0.1998249708,
+      "Household": 0.0860560093
+    },
+    {
+      "Age band": "50–59",
+      "Life": 0.4714471123,
+      "Health": 0.2255029202,
+      "Car": 0.2134977287,
+      "Household": 0.0895522388
+    },
+    {
+      "Age band": "60+",
+      "Life": 0.4126984127,
+      "Health": 0.3053665911,
+      "Car": 0.1647770219,
+      "Household": 0.1171579743
+    }
+  ],
+  "year_start": 1990,
+  "year_end": 1996,
+  "unknown_product": 11,
+  "known_status": 14845
+}
