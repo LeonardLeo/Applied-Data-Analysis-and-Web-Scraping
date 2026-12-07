@@ -17,3 +17,23 @@ python insurance_analysis.py
 ```
 
 The outputs include aggregate product summaries, age and regional product counts, three charts and a statistical report. Count cells below ten are suppressed in the exported cross-tabulations. No row-level records or identifiers are exported by this implementation. This does not establish anonymity or redistribution permission for the source data.
+
+## Verified analytical findings
+
+The [validated run](https://github.com/LeonardLeo/Applied-Data-Analysis-and-Web-Scraping/actions/runs/47788544785) processed 14,845 distinct record IDs and passed three tests. The source has 11 missing products, 18 missing professions, 10 missing ages and 13 missing contract values. All nonmissing amounts and closing dates parsed successfully.
+
+| Product | Records | Median contract sum (source units) |
+| --- | ---: | ---: |
+| Life | 6,882 | 20,000 |
+| Health | 3,599 | 33,000 |
+| Car | 3,213 | 20,000 |
+| Household | 1,140 | 20,000 |
+
+| Comparison | Effect size | Holm-adjusted p-value |
+| --- | ---: | ---: |
+| Product vs profession (Cramér's V) | 0.158 | 6.44 × 10⁻²²⁰ |
+| Product vs region (Cramér's V) | 0.025 | 0.00539 |
+| Contract sum by product (epsilon squared) | 0.092 | 3.98 × 10⁻²⁹⁶ |
+| Contract sum by profession (epsilon squared) | 0.041 | 1.07 × 10⁻¹²⁶ |
+
+The region comparison illustrates the distinction between statistical significance and practical importance: its effect size is very small. Three expected cells in the profession comparison and four in the region comparison are below five; interpret the asymptotic p-values with that caveat. Record IDs are unique, but the source does not establish independence at customer level. The observed first-rate-paid field is a recorded status, not a measure of customer retention.
